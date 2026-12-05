@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Camp Dice: a push-your-luck game for 2 to 8 players</title>
+<meta name="description" content="Roll the die, bank your points before you roll a 1, first to 50 wins. Join from any device with a four-letter room code.">
+<style>
+:root{--g:#1f5f46;--ink:#17201b;--mut:#566159;--bg:#f6f3ec;--card:#fffdf8;--line:#ddd6c6;--or:#d9822b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--g);color:#fff;padding:18px}header .in,main{max-width:760px;margin:0 auto}header h1{margin:0;font-size:28px}header p{margin:2px 0 0;opacity:.92}
+main{padding:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+h2{margin:0 0 8px;font-size:19px}button{font:inherit;background:var(--g);color:#fff;border:0;border-radius:10px;padding:12px 18px;cursor:pointer;font-weight:600}
+button.ghost{background:#fff;color:var(--g);border:1px solid var(--g)}button:disabled{background:#b9b9b0;border-color:#b9b9b0;color:#fff;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+input{font:inherit;padding:11px;border:1px solid #bdb6a4;border-radius:10px;width:100%}label{font-size:14px;font-weight:600;color:var(--mut)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1;min-width:140px}.hidden{display:none}.mut{color:var(--mut);font-size:14px}
+.code{font:700 40px/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;color:var(--g)}
+.players{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.pl{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}.pl.turn{border-color:var(--or);background:#fff4e3}.pl.win{border-color:var(--g);background:#e4f2e8}
+.pl b{display:block}.pl .sc{font-size:30px;font-weight:800;line-height:1.1}.pl .me{font-size:12px;color:var(--g);font-weight:700}
+.die{width:96px;height:96px;border-radius:18px;background:#fff;border:3px solid var(--ink);display:grid;place-items:center;font-size:54px;font-weight:800;margin:0 auto 6px}
+.pot{text-align:center;font-size:20px}.pot b{font-size:34px;color:var(--or)}
+.acts{display:flex;gap:12px;justify-content:center;margin-top:10px}.acts button{min-width:140px;font-size:19px;padding:14px}
+.banner{text-align:center;font-weight:700;font-size:19px;margin-bottom:8px;min-height:30px}
+#log{max-height:170px;overflow:auto;font-size:14px;color:var(--mut);padding-left:18px;margin:6px 0 0}
+details summary{cursor:pointer;font-weight:700}.err{color:#a3261b;font-size:14px;min-height:20px}
+</style></head><body>
+<header><div class="in"><h1>Camp Dice</h1><p>Push your luck. Bank before you roll a 1. First to 50 wins.</p></div></header>
+<main>
+<section id="lobby" class="card">
+  <h2>Play with friends on any device</h2>
+  <div class="row"><div><label for="nm">Your name</label><input id="nm" maxlength="16" autocomplete="nickname"></div></div>
+  <div class="row" style="margin-top:12px"><button id="create">Create a room</button><div><label for="rc">Or enter a room code</label><input id="rc" maxlength="4" style="text-transform:uppercase" placeholder="ABCD"></div><button class="ghost" id="join">Join</button></div>
+  <div class="err" id="lerr" role="alert"></div>
+</section>
+<section id="room" class="card hidden">
+  <div class="row" style="align-items:center"><div><div class="mut">Room code</div><div class="code" id="code"></div></div><div><button class="ghost" id="copy">Copy invite link</button></div></div>
+  <p class="mut" id="wait"></p>
+</section>
+<section id="play" class="card hidden">
+  <div class="banner" id="banner" aria-live="polite"></div>
+  <div class="die" id="die" aria-label="Last roll">–</div>
+  <div class="pot" id="pot"></div>
+  <div class="acts"><button id="roll">Roll</button><button id="bank" class="ghost">Bank</button><button id="start" class="hidden">Start game</button></div>
+  <h2 style="margin-top:18px">Scores</h2><div class="players" id="players"></div>
+  <div class="err" id="perr" role="alert"></div><ul id="log" aria-label="Game log"></ul>
+</section>
+<section class="card"><details open><summary>How to play (30 seconds)</summary>
+<ol><li>2 to 8 players. Take turns in the order you joined.</li><li>On your turn, roll one die as many times as you like. Each roll adds to your turn pot.</li><li>Roll a <b>1</b> and your pot is lost and your turn ends.</li><li>Press <b>Bank</b> any time to add the pot to your score and end your turn.</li><li>The first player to bank their way to <b>50</b> wins.</li></ol>
+<p class="mut">Everyone's browser plays the same message log from a free public relay (ntfy.sh), so there is no account and no server of mine. Rolls are generated in the roller's browser, so it runs on trust, like dice at a table. Room codes are public to anyone who guesses them, so don't use your real name if you'd rather not. A room's history is kept by the relay for about 12 hours.</p></details></section>
+</main>
+<script>
+// Pure game rules. Every browser replays the same message log through this, so everyone sees the same game.
+const GOAL = 50, MAX = 8;
+function init() { return { players: [], started: false, turn: 0, pot: 0, last: null, winner: null, log: [] }; }
+function reduce(s, m) {
+  const cur = s.players[s.turn], name = id => (s.players.find(p => p.id === id) || {}).name;
+  const say = t => ({ ...s, log: [...s.log, t].slice(-60) });
+  if (m.t === 'join') {
+    if (s.started || s.players.length >= MAX || s.players.some(p => p.id === m.p)) return s;
+    const n = String(m.n || 'Player').slice(0, 16).trim() || 'Player';
+    return { ...say(`${n} joined`), players: m.h ? [{ id: m.p, name: n, score: 0 }, ...s.players] : [...s.players, { id: m.p, name: n, score: 0 }] };
+  }
+  if (m.t === 'start') { if (s.started || s.players.length < 2 || m.p !== s.players[0].id) return s; return { ...say('Game started. ' + s.players[0].name + ' goes first.'), started: true }; }
+  if (!s.started || s.winner || !cur || m.p !== cur.id) return s;
+  if (m.t === 'roll') {
+    const v = m.v; if (!(v >= 1 && v <= 6)) return s;
+    if (v === 1) { const nx = (s.turn + 1) % s.players.length; return { ...say(`${cur.name} rolled a 1 and lost ${s.pot} points. ${s.players[nx].name} is up.`), turn: nx, pot: 0, last: 1 }; }
+    return { ...say(`${cur.name} rolled a ${v}`), pot: s.pot + v, last: v };
+  }
+  if (m.t === 'bank') {
+    if (s.pot === 0) return s;
+    const players = s.players.map((p, i) => i === s.turn ? { ...p, score: p.score + s.pot } : p), sc = players[s.turn].score;
+    if (sc >= GOAL) return { ...say(`${cur.name} banked ${s.pot} and wins with ${sc}!`), players, pot: 0, winner: cur.id, last: null };
+    const nx = (s.turn + 1) % s.players.length; return { ...say(`${cur.name} banked ${s.pot} (total ${sc}). ${s.players[nx].name} is up.`), players, turn: nx, pot: 0, last: null };
+  }
+  return s;
+}
+
+const $=id=>document.getElementById(id), RELAY='https://ntfy.sh/', NS='campdice-v1-';
+const me={id:sessionStorage.cdid||(sessionStorage.cdid=Math.random().toString(36).slice(2,10))};
+let room=null, state=init(), seen=new Set(), es=null, busy=false;
+const code4=()=>Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random()*24)]).join('');
+async function send(m,tries=4){try{const r=await fetch(RELAY+NS+room,{method:'POST',body:JSON.stringify({...m,p:me.id,c:++maxc})});
+  if(r.ok){$('perr').textContent='';return}
+  if((r.status===429||r.status>=500)&&tries>1){$('wait').textContent='The free relay asked me to slow down. Retrying...';await new Promise(z=>setTimeout(z,5500));return send(m,tries-1)}
+  throw new Error(r.status)}catch(e){busy=false;$('perr').textContent='Could not send that move ('+e.message+'). Try again in a few seconds.';render()}}
+function connect(r){room=r.toUpperCase();$('lobby').classList.add('hidden');$('room').classList.remove('hidden');$('play').classList.remove('hidden');$('code').textContent=room;history.replaceState(null,'','?room='+room);
+  es=new EventSource(RELAY+NS+room+'/sse?since=all');
+  es.onmessage=ev=>{let d;try{d=JSON.parse(ev.data)}catch{return}take(d)};
+  es.onopen=()=>{$('wait').textContent='';setTimeout(poll,1500);setTimeout(poll,6000)};
+  es.onerror=()=>{$('wait').textContent='Reconnecting...'};
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});}
+// Messages can reach a browser in a different order (live stream vs. history re-read), so I keep them all and replay in a fixed order:
+// each message carries a counter c that is one more than the highest c its sender had seen, then ties break on relay time and id.
+let log=[],maxc=0;
+function take(d){if(d.event!=='message'||seen.has(d.id))return;seen.add(d.id);let m;try{m=JSON.parse(d.message)}catch{return}
+  if(!m||typeof m.t!=='string')return;const c=Number(m.c)||0;maxc=Math.max(maxc,c);log.push({c,time:d.time||0,id:d.id,m});
+  log.sort((x,y)=>x.c-y.c||x.time-y.time||(x.id<y.id?-1:1));state=log.reduce((s,e)=>reduce(s,e.m),init());busy=false;render();}
+// A safety net: the live stream can miss a message posted just as it connects, so I re-read the room's history a couple of times.
+async function poll(){try{const r=await fetch(RELAY+NS+room+'/json?poll=1&since=all');if(!r.ok)return;const txt=await r.text();txt.split('\n').filter(Boolean).forEach(l=>{try{take(JSON.parse(l))}catch{}});}catch{}}
+function render(){const s=state,mine=s.players.find(p=>p.id===me.id),cur=s.players[s.turn],myTurn=s.started&&!s.winner&&cur&&cur.id===me.id;
+  $('wait').textContent=s.started?(mine?'':'You are watching: this game already started. Make a new room to play.'):(mine?(s.players.length<2?'Waiting for a second player. Share the invite link.':(s.players[0].id===me.id?'Ready when you are. Press Start game.':'Waiting for '+s.players[0].name+' to start.')):'This game already started or is full. You can watch.');
+  $('start').classList.toggle('hidden',s.started||!mine||s.players[0].id!==me.id);$('start').disabled=s.players.length<2;
+  $('banner').textContent=s.winner?(s.players.find(p=>p.id===s.winner).name+' wins!'):(s.started?(myTurn?'Your turn':(cur.name+"'s turn")):'');
+  $('die').textContent=s.last||'–';$('pot').innerHTML=s.started&&!s.winner?`Turn pot: <b>${s.pot}</b>`:'';
+  $('roll').disabled=!myTurn||busy;$('bank').disabled=!myTurn||s.pot===0||busy;$('roll').classList.toggle('hidden',!s.started);$('bank').classList.toggle('hidden',!s.started);
+  $('players').innerHTML=s.players.map((p,i)=>`<div class="pl ${s.winner===p.id?'win':(s.started&&!s.winner&&i===s.turn?'turn':'')}"><b></b><span class="sc">${p.score}</span>${p.id===me.id?'<div class="me">You</div>':''}</div>`).join('');
+  [...$('players').children].forEach((el,i)=>el.querySelector('b').textContent=s.players[i].name);
+  $('log').innerHTML=s.log.slice().reverse().map(()=>'<li></li>').join('');[...$('log').children].forEach((li,i)=>li.textContent=s.log[s.log.length-1-i]);}
+function name(){const n=$('nm').value.trim();if(!n){$('lerr').textContent='Enter a name first.';return null}localStorage.cdname=n;return n}
+$('nm').value=localStorage.cdname||'';
+$('create').onclick=async()=>{const n=name();if(!n)return;room=code4();await send({t:'join',n,h:1});connect(room)};
+$('join').onclick=async()=>{const n=name();if(!n)return;const c=$('rc').value.trim().toUpperCase();if(!/^[A-Z]{4}$/.test(c)){$('lerr').textContent='Room codes are four letters.';return}connect(c);await poll();await send({t:'join',n})};
+$('start').onclick=()=>send({t:'start'});
+$('roll').onclick=()=>{busy=true;render();send({t:'roll',v:1+Math.floor(Math.random()*6)})};
+$('bank').onclick=()=>{busy=true;render();send({t:'bank'})};
+$('copy').onclick=async()=>{const u=location.origin+location.pathname+'?room='+room;try{await navigator.clipboard.writeText(u);$('copy').textContent='Copied'}catch{prompt('Copy this link',u)}setTimeout(()=>$('copy').textContent='Copy invite link',1500)};
+const q=new URLSearchParams(location.search).get('room');if(q&&/^[A-Za-z]{4}$/.test(q))$('rc').value=q.toUpperCase();
+</script></body></html>

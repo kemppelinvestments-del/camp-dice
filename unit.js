@@ -1,0 +1,16 @@
+const { init, reduce, GOAL } = require('./reducer'); const assert = require('assert');
+let s = init(); const ev = [{t:'join',p:'a',n:'Ann'},{t:'join',p:'b',n:'Bo'},{t:'join',p:'a',n:'Ann again'}];
+ev.forEach(m => s = reduce(s, m)); assert.equal(s.players.length, 2, 'duplicate join ignored');
+s = reduce(s, {t:'start',p:'b'}); assert(!s.started, 'only first player starts');
+s = reduce(s, {t:'start',p:'a'}); assert(s.started);
+s = reduce(s, {t:'roll',p:'b',v:4}); assert.equal(s.pot, 0, 'out of turn ignored');
+s = reduce(s, {t:'bank',p:'a'}); assert.equal(s.turn, 0, 'cannot bank with 0 pot');
+s = reduce(s, {t:'roll',p:'a',v:5}); s = reduce(s, {t:'roll',p:'a',v:6}); assert.equal(s.pot, 11);
+s = reduce(s, {t:'roll',p:'a',v:1}); assert.equal(s.turn, 1); assert.equal(s.pot, 0); assert.equal(s.players[0].score, 0, 'a 1 loses the pot');
+s = reduce(s, {t:'roll',p:'b',v:6}); s = reduce(s, {t:'bank',p:'b'}); assert.equal(s.players[1].score, 6); assert.equal(s.turn, 0);
+s = reduce(s, {t:'roll',p:'a',v:7}); assert.equal(s.pot, 0, 'bad die ignored');
+for (let i = 0; i < 9; i++) { s = reduce(s, {t:'roll',p:'a',v:6}); if (s.pot >= GOAL) break; } s = reduce(s, {t:'bank',p:'a'}); assert.equal(s.winner, 'a'); 
+s = reduce(s, {t:'roll',p:'b',v:3}); assert.equal(s.pot, 0, 'no moves after a win');
+let h = [{t:'join',p:'x',n:'X'},{t:'join',p:'y',n:'Y',h:1}].reduce(reduce, init()); assert.equal(h.players[0].id,'y','host flagged join goes first');
+const full = Array.from({length: 10}, (_, i) => ({t:'join',p:'p'+i,n:'P'+i})).reduce(reduce, init()); assert.equal(full.players.length, 8, 'max 8');
+console.log('reducer tests passed');
