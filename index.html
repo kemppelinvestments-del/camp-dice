@@ -1,52 +1,165 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Camp Dice: a push-your-luck game for 2 to 8 players</title>
 <meta name="description" content="Roll the die, bank your points before you roll a 1, first to 50 wins. Join from any device with a four-letter room code.">
+<link rel="icon" href="data:,"><style>@font-face{font-family:"Inter";src:url(/fonts/inter-var.woff2) format("woff2");font-weight:100 900;font-display:swap}@font-face{font-family:"JetBrains Mono";src:url(/fonts/jbmono-var.woff2) format("woff2");font-weight:100 800;font-display:swap}:root{color-scheme:light;--font:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--t-xs:12px;--t-sm:13px;--t-base:14px;--t-md:16px;--t-lg:20px;--t-xl:24px;--t-2xl:32px;--t-3xl:clamp(32px,5vw,44px);--s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--s-9:96px;--r-sm:6px;--r-md:10px;--r-lg:14px;--r-xl:20px;--r-full:999px;--bg:#fafafa;--surface:#ffffff;--surface-2:#f4f4f5;--surface-3:#ececef;--border:#e4e4e7;--border-strong:#d4d4d8;--text:#09090b;--text-2:#3f3f46;--muted:#52525b;--faint:#63636b;--accent:#4f46e5;--accent-hover:#4338ca;--accent-soft:#eef2ff;--accent-text:#3730a3;--on-accent:#ffffff;--ok:#15803d;--ok-soft:#ecfdf3;--ok-border:#bbf7d0;--warn:#b45309;--warn-soft:#fffbeb;--warn-border:#fde68a;--bad:#b91c1c;--bad-soft:#fef2f2;--bad-border:#fecaca;--info:#1d4ed8;--info-soft:#eff6ff;--info-border:#bfdbfe;--shadow-xs:0 1px 2px rgba(16,16,20,.05);--shadow-sm:0 1px 2px rgba(16,16,20,.04),0 2px 8px rgba(16,16,20,.04);--shadow-md:0 1px 2px rgba(16,16,20,.04),0 8px 24px rgba(16,16,20,.06);--shadow-lg:0 2px 4px rgba(16,16,20,.04),0 24px 48px rgba(16,16,20,.10);--ring:0 0 0 3px color-mix(in srgb,var(--accent) 28%,transparent);--ease:cubic-bezier(.2,.8,.2,1);--d-fast:150ms;--d:240ms;--d-slow:420ms;}[data-theme=dark]{color-scheme:dark;--bg:#09090b;--surface:#111113;--surface-2:#18181b;--surface-3:#202024;--border:#232327;--border-strong:#2f2f35;--text:#fafafa;--text-2:#d4d4d8;--muted:#a1a1aa;--faint:#8b8b94;--accent:#818cf8;--accent-hover:#a5b4fc;--accent-soft:rgba(129,140,248,.12);--accent-text:#c7d2fe;--on-accent:#0b0b1a;--ok:#4ade80;--ok-soft:rgba(74,222,128,.10);--ok-border:rgba(74,222,128,.28);--warn:#fbbf24;--warn-soft:rgba(251,191,36,.10);--warn-border:rgba(251,191,36,.30);--bad:#f87171;--bad-soft:rgba(248,113,113,.10);--bad-border:rgba(248,113,113,.30);--info:#60a5fa;--info-soft:rgba(96,165,250,.10);--info-border:rgba(96,165,250,.30);--shadow-xs:0 1px 2px rgba(0,0,0,.4);--shadow-sm:0 1px 2px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.02);--shadow-md:0 8px 24px rgba(0,0,0,.45);--shadow-lg:0 24px 48px rgba(0,0,0,.55);}*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0;font-family:var(--font);font-size:var(--t-base);line-height:1.55;color:var(--text);background:var(--bg);font-feature-settings:"cv11","ss01","ss03";-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;transition:background var(--d) var(--ease),color var(--d) var(--ease)}h1,h2,h3,h4{margin:0;color:var(--text);letter-spacing:-.018em;font-weight:600}h1{font-size:var(--t-3xl);line-height:1.08;letter-spacing:-.032em}h2{font-size:var(--t-lg);line-height:1.3}h3{font-size:var(--t-md);line-height:1.4}p{margin:0}a{color:var(--accent-text);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}code,kbd,.mono{font-family:var(--mono);font-size:.92em}::selection{background:color-mix(in srgb,var(--accent) 22%,transparent)}:focus-visible{outline:none;box-shadow:var(--ring);border-radius:var(--r-sm)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.icon{width:16px;height:16px;flex:none;stroke-width:1.75}.icon-lg{width:20px;height:20px}.container{width:100%;max-width:1200px;margin:0 auto;padding:0 var(--s-4)}@media(min-width:768px){.container{padding:0 var(--s-6)}}.stack{display:flex;flex-direction:column;gap:var(--s-4)}.row{display:flex;align-items:center;gap:var(--s-2);flex-wrap:wrap}.muted{color:var(--muted)}.faint{color:var(--faint)}.eyebrow{font-size:var(--t-xs);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--border)}.topbar .container{display:flex;align-items:center;justify-content:space-between;height:56px;gap:var(--s-3)}.brand{display:flex;align-items:center;gap:var(--s-2);font-weight:600;font-size:var(--t-base);color:var(--text);letter-spacing:-.01em}.brand-mark{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}.brand-mark .icon{width:14px;height:14px}.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-sm)}.card-pad{padding:var(--s-5)}@media(max-width:480px){.card-pad{padding:var(--s-4)}}.card-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);padding:var(--s-4) var(--s-5);border-bottom:1px solid var(--border)}@media(max-width:480px){.card-head{padding:var(--s-3) var(--s-4)}}.card-title{display:flex;align-items:center;gap:var(--s-2);font-size:var(--t-base);font-weight:600}.card-title .icon{color:var(--faint)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);height:36px;padding:0 var(--s-4);border-radius:var(--r-md);border:1px solid transparent;font:inherit;font-weight:500;font-size:var(--t-base);cursor:pointer;white-space:nowrap;transition:background var(--d-fast) var(--ease),border-color var(--d-fast) var(--ease),box-shadow var(--d-fast) var(--ease),transform var(--d-fast) var(--ease),color var(--d-fast)}.btn:active{transform:translateY(1px)}.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}.btn-primary{background:var(--accent);color:var(--on-accent);box-shadow:var(--shadow-xs),inset 0 1px 0 rgba(255,255,255,.18)}.btn-primary:hover:not(:disabled){background:var(--accent-hover)}.btn-secondary{background:var(--surface);color:var(--text);border-color:var(--border);box-shadow:var(--shadow-xs)}.btn-secondary:hover:not(:disabled){background:var(--surface-2);border-color:var(--border-strong)}.btn-ghost{background:transparent;color:var(--muted)}.btn-ghost:hover:not(:disabled){background:var(--surface-2);color:var(--text)}.btn-sm{height:30px;padding:0 var(--s-3);font-size:var(--t-sm);border-radius:var(--r-sm)}.btn-lg{height:44px;padding:0 var(--s-5);font-size:var(--t-md)}.btn-icon{width:36px;padding:0}.btn-danger{background:var(--bad-soft);color:var(--bad);border-color:var(--bad-border)}.chip{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 var(--s-2);border-radius:var(--r-full);font-size:var(--t-xs);font-weight:500;line-height:1;white-space:nowrap;background:var(--surface-2);color:var(--text-2);border:1px solid var(--border)}.chip .icon{width:12px;height:12px}.chip-accent{background:var(--accent-soft);color:var(--accent-text);border-color:transparent}.chip-ok{background:var(--ok-soft);color:var(--ok);border-color:var(--ok-border)}.chip-warn{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-border)}.chip-bad{background:var(--bad-soft);color:var(--bad);border-color:var(--bad-border)}.chip-info{background:var(--info-soft);color:var(--info);border-color:var(--info-border)}.dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}.input,.textarea,.select{width:100%;font:inherit;font-size:var(--t-base);color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:9px var(--s-3);box-shadow:var(--shadow-xs);transition:border-color var(--d-fast),box-shadow var(--d-fast)}.input:focus,.textarea:focus,.select:focus{outline:none;border-color:var(--accent);box-shadow:var(--ring)}.textarea{font-family:var(--mono);font-size:13px;line-height:1.6;resize:vertical}.label{display:block;font-size:var(--t-sm);font-weight:500;color:var(--text-2);margin-bottom:6px}.switch{display:flex;align-items:flex-start;gap:var(--s-3);cursor:pointer;font-size:var(--t-sm);color:var(--muted)}.switch input{appearance:none;-webkit-appearance:none;flex:none;width:32px;height:18px;border-radius:99px;background:var(--surface-3);border:1px solid var(--border-strong);position:relative;cursor:pointer;margin:1px 0 0;transition:background var(--d-fast)}.switch input::after{content:"";position:absolute;top:1px;left:1px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform var(--d) var(--ease)}.switch input:checked{background:var(--warn);border-color:var(--warn)}.switch input:checked::after{transform:translateX(14px)}.seg{display:inline-flex;padding:3px;gap:2px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-md)}.seg button{font:inherit;font-size:var(--t-sm);font-weight:500;border:0;background:transparent;color:var(--muted);height:28px;padding:0 var(--s-3);border-radius:7px;cursor:pointer;transition:all var(--d-fast) var(--ease)}.seg button[aria-pressed=true]{background:var(--surface);color:var(--text);box-shadow:var(--shadow-xs)}.stat-label{font-size:var(--t-sm);color:var(--muted)}.stat-value{font-size:var(--t-2xl);font-weight:600;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--s-2);padding:var(--s-7) var(--s-5);color:var(--muted)}.empty-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--border);color:var(--faint);margin-bottom:var(--s-2)}.empty-icon .icon{width:20px;height:20px}.empty h3{font-size:var(--t-base)}.empty p{font-size:var(--t-sm);max-width:36ch}.skel{background:linear-gradient(90deg,var(--surface-2) 0%,var(--surface-3) 50%,var(--surface-2) 100%);background-size:200% 100%;animation:skel 1.4s ease-in-out infinite;border-radius:var(--r-sm)}@keyframes skel{0%{background-position:200% 0}100%{background-position:-200% 0}}.spin{animation:spin .9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.fade-in{animation:fadeIn var(--d-slow) var(--ease) both}@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}hr.sep{border:0;border-top:1px solid var(--border);margin:0}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}/* shared app-shell additions (premium mission apps) */
+html{scroll-behavior:smooth}
+body{min-height:100vh;overflow-x:hidden}
+img,svg,canvas{max-width:100%}
+.glow{position:absolute;inset:0 0 auto 0;height:420px;pointer-events:none;z-index:0;background:radial-gradient(600px 260px at 15% -40px,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),radial-gradient(520px 240px at 90% -80px,color-mix(in srgb,var(--accent) 9%,transparent),transparent 70%)}
+.glow::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:32px 32px;opacity:.35;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 85%);mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+.shell{position:relative;z-index:1}
+.topbar .actions{display:flex;align-items:center;gap:var(--s-1)}
+.brand small{font-weight:500;color:var(--faint);font-size:var(--t-sm)}
+.theme-btn .i-sun{display:none}[data-theme=dark] .theme-btn .i-sun{display:block}[data-theme=dark] .theme-btn .i-moon{display:none}
+.hero-head{padding:var(--s-7) 0 var(--s-5)}
+@media(max-width:600px){.hero-head{padding:var(--s-5) 0 var(--s-4)}}
+.hero-head .chips{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-bottom:var(--s-4)}
+.hero-head h1{max-width:20ch}
+.lead{font-size:var(--t-md);color:var(--muted);max-width:62ch;margin-top:var(--s-3);line-height:1.6}
+.section{margin:var(--s-5) 0}
+.grid-2{display:grid;gap:var(--s-4)}
+@media(min-width:960px){.grid-2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-5)}}
+.grid-side{display:grid;gap:var(--s-4)}
+@media(min-width:960px){.grid-side{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s-5);align-items:start}.sticky-col{position:sticky;top:80px}}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-3)}
+@media(min-width:900px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-4)}}
+.kpi{padding:var(--s-4)}
+.kpi .stat-value{font-size:26px;margin-top:6px}
+@media(min-width:900px){.kpi{padding:var(--s-5)}.kpi .stat-value{font-size:var(--t-2xl)}}
+.kpi .hint{font-size:var(--t-xs);color:var(--faint);margin-top:6px}
+.callout{display:flex;gap:var(--s-3);align-items:flex-start;padding:var(--s-3) var(--s-4);border-radius:var(--r-md);background:var(--surface-2);border:1px solid var(--border);color:var(--text-2);font-size:var(--t-sm);line-height:1.55}
+.callout>.icon{margin-top:2px;color:var(--faint)}
+.callout-info{background:var(--info-soft);border-color:var(--info-border)}.callout-info>.icon{color:var(--info)}
+.callout-warn{background:var(--warn-soft);border-color:var(--warn-border)}.callout-warn>.icon{color:var(--warn)}
+.callout b{color:var(--text)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.table{width:100%;border-collapse:separate;border-spacing:0;font-size:var(--t-sm)}
+.table th{text-align:left;font-weight:500;color:var(--faint);font-size:var(--t-xs);text-transform:uppercase;letter-spacing:.05em;padding:10px var(--s-4);border-bottom:1px solid var(--border);background:var(--surface-2);white-space:nowrap}
+.table td{padding:12px var(--s-4);border-bottom:1px solid var(--border);vertical-align:top;color:var(--text-2)}
+.table tr:last-child td{border-bottom:0}
+.table tbody tr{transition:background var(--d-fast)}.table tbody tr:hover{background:color-mix(in srgb,var(--surface-2) 60%,transparent)}
+.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.footer{border-top:1px solid var(--border);margin-top:var(--s-8);padding:var(--s-5) 0 var(--s-6);color:var(--faint);font-size:var(--t-sm)}
+.footer .container{display:flex;flex-wrap:wrap;gap:var(--s-3);justify-content:space-between;align-items:center}
+.footer a{color:var(--muted)}
+.prose{color:var(--text-2);line-height:1.65}.prose p+p{margin-top:var(--s-3)}
+.prose ul,.prose ol{padding-left:1.2em;margin:var(--s-2) 0}.prose li{margin:4px 0}
+.list-plain{list-style:none;margin:0;padding:0}
+.divide>*+*{border-top:1px solid var(--border)}
+.tabs{display:flex;gap:var(--s-1);overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--border);padding:0 var(--s-1)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{font:inherit;font-size:var(--t-sm);font-weight:500;color:var(--muted);background:none;border:0;border-bottom:2px solid transparent;padding:10px var(--s-3);cursor:pointer;white-space:nowrap;display:inline-flex;gap:6px;align-items:center;margin-bottom:-1px;transition:color var(--d-fast),border-color var(--d-fast)}
+.tab:hover{color:var(--text)}.tab[aria-selected=true]{color:var(--text);border-bottom-color:var(--accent)}
+.bar-track{height:8px;border-radius:99px;background:var(--surface-3);overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;background:var(--accent);transition:width var(--d-slow) var(--ease)}
+.kbd{font-family:var(--mono);font-size:11px;padding:1px 6px;border:1px solid var(--border);border-bottom-width:2px;border-radius:5px;background:var(--surface);color:var(--muted)}
+.code-block{font-family:var(--mono);font-size:12.5px;line-height:1.65;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-md);padding:var(--s-3) var(--s-4);overflow-x:auto;white-space:pre;color:var(--text-2)}
+@media(max-width:600px){.input,.select,.textarea{font-size:16px}}
+.reveal{animation:fadeIn var(--d-slow) var(--ease) both}
+.reveal-2{animation-delay:60ms}.reveal-3{animation-delay:120ms}.reveal-4{animation-delay:180ms}
+.input,.select,.textarea{min-width:0;max-width:100%}
+.grid-side>*,.grid-2>*,.cols>*{min-width:0}
+input[type=date].input{-webkit-appearance:none;appearance:none;min-height:38px}
+</style><script>(function(){var k='ck-theme',s=localStorage.getItem(k),d=s?s==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=d?'dark':'light';
+window.toggleTheme=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem(k,n)};})();</script>
 <style>
-:root{--g:#1f5f46;--ink:#17201b;--mut:#566159;--bg:#f6f3ec;--card:#fffdf8;--line:#ddd6c6;--or:#d9822b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{background:var(--g);color:#fff;padding:18px}header .in,main{max-width:760px;margin:0 auto}header h1{margin:0;font-size:28px}header p{margin:2px 0 0;opacity:.92}
-main{padding:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
-h2{margin:0 0 8px;font-size:19px}button{font:inherit;background:var(--g);color:#fff;border:0;border-radius:10px;padding:12px 18px;cursor:pointer;font-weight:600}
-button.ghost{background:#fff;color:var(--g);border:1px solid var(--g)}button:disabled{background:#b9b9b0;border-color:#b9b9b0;color:#fff;cursor:not-allowed}
-button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
-input{font:inherit;padding:11px;border:1px solid #bdb6a4;border-radius:10px;width:100%}label{font-size:14px;font-weight:600;color:var(--mut)}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1;min-width:140px}.hidden{display:none}.mut{color:var(--mut);font-size:14px}
-.code{font:700 40px/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;color:var(--g)}
-.players{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.pl{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}.pl.turn{border-color:var(--or);background:#fff4e3}.pl.win{border-color:var(--g);background:#e4f2e8}
-.pl b{display:block}.pl .sc{font-size:30px;font-weight:800;line-height:1.1}.pl .me{font-size:12px;color:var(--g);font-weight:700}
-.die{width:96px;height:96px;border-radius:18px;background:#fff;border:3px solid var(--ink);display:grid;place-items:center;font-size:54px;font-weight:800;margin:0 auto 6px}
-.pot{text-align:center;font-size:20px}.pot b{font-size:34px;color:var(--or)}
-.acts{display:flex;gap:12px;justify-content:center;margin-top:10px}.acts button{min-width:140px;font-size:19px;padding:14px}
-.banner{text-align:center;font-weight:700;font-size:19px;margin-bottom:8px;min-height:30px}
-#log{max-height:170px;overflow:auto;font-size:14px;color:var(--mut);padding-left:18px;margin:6px 0 0}
-details summary{cursor:pointer;font-weight:700}.err{color:#a3261b;font-size:14px;min-height:20px}
+:root{--accent:#b45309;--accent-hover:#92400e;--accent-soft:#fffbeb;--accent-text:#92400e}
+[data-theme=dark]{--accent:#fbbf24;--accent-hover:#fcd34d;--accent-soft:rgba(251,191,36,.12);--accent-text:#fde68a;--on-accent:#1c1003}
+.hidden{display:none!important}
+.wrap{max-width:1040px}
+.lobby{max-width:520px;margin:0 auto}
+.lobby .card-pad{display:flex;flex-direction:column;gap:var(--s-4)}
+.or{display:flex;align-items:center;gap:var(--s-3);color:var(--faint);font-size:var(--t-xs);text-transform:uppercase;letter-spacing:.08em}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--border)}
+.joinrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s-2)}
+.code-in{text-transform:uppercase;letter-spacing:.3em;font-family:var(--mono);font-weight:600}
+.err{color:var(--bad);font-size:var(--t-sm);min-height:20px}
+.room-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-3);padding:var(--s-4) var(--s-5)}
+.code{font:700 32px/1 var(--mono);letter-spacing:.22em;color:var(--text)}
+.code-l{font-size:var(--t-xs);color:var(--faint);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.game{display:grid;gap:var(--s-4);margin-top:var(--s-4)}
+@media(min-width:900px){.game{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s-5)}}
+.board{padding:var(--s-6) var(--s-5);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.board::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 220px at 50% 0%,var(--accent-soft),transparent 70%);opacity:0;transition:opacity var(--d-slow)}
+.board.my-turn::before{opacity:1}
+.board>*{position:relative}
+.banner{font-size:var(--t-lg);font-weight:600;letter-spacing:-.015em;min-height:30px}
+.board.my-turn .banner{color:var(--accent-text)}.board.won .banner{color:var(--ok)}
+.die{width:112px;height:112px;border-radius:24px;background:var(--surface);border:1px solid var(--border-strong);box-shadow:var(--shadow-md),inset 0 -4px 0 var(--surface-3);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:18px;gap:6px;margin:var(--s-5) auto var(--s-4)}
+.die i{border-radius:50%;background:transparent;transform:scale(.8)}.die i.on{background:var(--text)}
+.die.bust{border-color:var(--bad-border);background:var(--bad-soft)}.die.bust i.on{background:var(--bad)}
+.die-q{grid-column:1/-1;grid-row:1/-1;display:grid;place-items:center;font-size:40px;font-weight:600;color:var(--faint)}
+.die.roll{animation:tumble .5s var(--ease)}
+@keyframes tumble{0%{transform:rotate(-18deg) scale(.86)}60%{transform:rotate(8deg) scale(1.04)}100%{transform:none}}
+.pot{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:58px}
+.pot-l{font-size:var(--t-xs);color:var(--faint);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.pot b{font-size:40px;font-weight:650;letter-spacing:-.04em;line-height:1.05;font-variant-numeric:tabular-nums;color:var(--accent-text)}
+.acts{display:flex;gap:var(--s-3);justify-content:center;margin-top:var(--s-4);width:100%;max-width:360px}
+.acts .btn:disabled{background:var(--surface-2);color:var(--faint);border-color:var(--border);box-shadow:none;opacity:1}
+.acts .btn{flex:1;height:48px;font-size:var(--t-md);font-weight:600;border-radius:12px}
+.players{display:flex;flex-direction:column;gap:var(--s-2);padding:var(--s-3)}
+.pl{display:flex;align-items:center;gap:var(--s-3);padding:var(--s-3);border-radius:var(--r-md);border:1px solid transparent;transition:background var(--d),border-color var(--d)}
+.pl.turn{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 30%,transparent)}
+.pl.win{background:var(--ok-soft);border-color:var(--ok-border)}.pl.win .bar-fill{background:var(--ok)}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--border);font-weight:600;color:var(--text-2);flex:none}
+.pl.turn .av{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.pl-main{flex:1;min-width:0}
+.pl-top{display:flex;align-items:center;gap:var(--s-2);margin-bottom:6px}
+.pl-top b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.me{font-size:11px;font-weight:600;color:var(--accent-text);background:var(--accent-soft);padding:1px 7px;border-radius:99px}
+.sc{margin-left:auto;font-weight:650;font-size:var(--t-lg);font-variant-numeric:tabular-nums}
+.bar-track{height:6px}
+#log{list-style:none;margin:0;padding:var(--s-2) var(--s-5) var(--s-4);max-height:220px;overflow:auto;font-size:var(--t-sm);color:var(--muted)}
+#log li{padding:6px 0;border-bottom:1px solid var(--border)}#log li:first-child{color:var(--text)}#log li:last-child{border-bottom:0}
+.rules ol{margin:var(--s-3) 0;padding-left:1.3em;color:var(--text-2);line-height:1.7}
+.rules summary{cursor:pointer;font-weight:600;list-style:none;display:flex;align-items:center;justify-content:space-between}
+.rules summary::-webkit-details-marker{display:none}
+.rules[open] summary .chev{transform:rotate(180deg)}.chev{transition:transform var(--d)}
 </style></head><body>
-<header><div class="in"><h1>Camp Dice</h1><p>Push your luck. Bank before you roll a 1. First to 50 wins.</p></div></header>
-<main>
-<section id="lobby" class="card">
-  <h2>Play with friends on any device</h2>
-  <div class="row"><div><label for="nm">Your name</label><input id="nm" maxlength="16" autocomplete="nickname"></div></div>
-  <div class="row" style="margin-top:12px"><button id="create">Create a room</button><div><label for="rc">Or enter a room code</label><input id="rc" maxlength="4" style="text-transform:uppercase" placeholder="ABCD"></div><button class="ghost" id="join">Join</button></div>
-  <div class="err" id="lerr" role="alert"></div>
-</section>
-<section id="room" class="card hidden">
-  <div class="row" style="align-items:center"><div><div class="mut">Room code</div><div class="code" id="code"></div></div><div><button class="ghost" id="copy">Copy invite link</button></div></div>
-  <p class="mut" id="wait"></p>
-</section>
-<section id="play" class="card hidden">
-  <div class="banner" id="banner" aria-live="polite"></div>
-  <div class="die" id="die" aria-label="Last roll">–</div>
-  <div class="pot" id="pot"></div>
-  <div class="acts"><button id="roll">Roll</button><button id="bank" class="ghost">Bank</button><button id="start" class="hidden">Start game</button></div>
-  <h2 style="margin-top:18px">Scores</h2><div class="players" id="players"></div>
-  <div class="err" id="perr" role="alert"></div><ul id="log" aria-label="Game log"></ul>
-</section>
-<section class="card"><details open><summary>How to play (30 seconds)</summary>
-<ol><li>2 to 8 players. Take turns in the order you joined.</li><li>On your turn, roll one die as many times as you like. Each roll adds to your turn pot.</li><li>Roll a <b>1</b> and your pot is lost and your turn ends.</li><li>Press <b>Bank</b> any time to add the pot to your score and end your turn.</li><li>The first player to bank their way to <b>50</b> wins.</li></ol>
-<p class="mut">Everyone's browser plays the same message log from a free public relay (ntfy.sh), so there is no account and no server of mine. Rolls are generated in the roller's browser, so it runs on trust, like dice at a table. Room codes are public to anyone who guesses them, so don't use your real name if you'd rather not. A room's history is kept by the relay for about 12 hours.</p></details></section>
+<div class="glow" aria-hidden="true"></div>
+<header class="topbar"><div class="container wrap">
+ <span class="brand"><span class="brand-mark"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="12" height="12" x="2" y="10" rx="2" ry="2" /><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6" /><path d="M6 18h.01" /><path d="M10 14h.01" /><path d="M15 6h.01" /><path d="M18 9h.01" /></svg></span>Camp Dice</span>
+ <div class="actions"><a class="btn btn-ghost btn-icon" href="https://github.com/kemppelinvestments-del/camp-dice" aria-label="Code on GitHub"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a><button class="btn btn-ghost btn-icon theme-btn" onclick="toggleTheme()" aria-label="Toggle dark mode"><svg class="icon i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg><svg class="icon i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg></button></div>
+</div></header>
+<main class="shell container wrap">
+ <section class="hero-head reveal" style="text-align:center;padding-bottom:var(--s-5)">
+  <div class="chips" style="justify-content:center"><span class="chip chip-accent"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg>2 to 8 players</span><span class="chip"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /><path d="M12 18h.01" /></svg>Any device</span><span class="chip"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.247 7.761a6 6 0 0 1 0 8.478" /><path d="M19.075 4.933a10 10 0 0 1 0 14.134" /><path d="M4.925 19.067a10 10 0 0 1 0-14.134" /><path d="M7.753 16.239a6 6 0 0 1 0-8.478" /><circle cx="12" cy="12" r="2" /></svg>No account</span></div>
+  <h1 style="margin:0 auto;max-width:none">Camp Dice</h1>
+  <p class="lead" style="margin-left:auto;margin-right:auto">Push your luck. Bank before you roll a 1. First to 50 wins.</p>
+ </section>
+ <section id="lobby" class="card lobby reveal reveal-2">
+  <div class="card-head"><span class="card-title"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11" /><line x1="8" x2="8" y1="9" y2="13" /><line x1="15" x2="15.01" y1="12" y2="12" /><line x1="18" x2="18.01" y1="10" y2="10" /><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" /></svg>Play with friends on any device</span></div>
+  <div class="card-pad">
+   <div><label class="label" for="nm">Your name</label><input class="input" id="nm" maxlength="16" autocomplete="nickname" placeholder="e.g. Sam"></div>
+   <button class="btn btn-primary btn-lg" id="create"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg>Create a room</button>
+   <div class="or">or</div>
+   <div><label class="label" for="rc">Or enter a room code</label><div class="joinrow"><input class="input code-in" id="rc" maxlength="4" placeholder="ABCD" autocomplete="off"><button class="btn btn-secondary" id="join" style="height:auto"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 17 5-5-5-5" /><path d="M15 12H3" /><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /></svg>Join</button></div></div>
+   <div class="err" id="lerr" role="alert"></div>
+  </div>
+ </section>
+ <section id="room" class="card hidden">
+  <div class="room-bar"><div><div class="code-l">Room code</div><div class="code" id="code"></div></div><button class="btn btn-secondary" id="copy"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" /><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" /><path d="m9 15 6-6" /></svg><span>Copy invite link</span></button></div>
+  <div class="callout" style="margin:0 var(--s-5) var(--s-4)"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22h14" /><path d="M5 2h14" /><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /></svg><p id="wait"></p></div>
+ </section>
+ <section id="play" class="game hidden">
+  <div class="card board" id="board">
+   <div class="banner" id="banner" aria-live="polite"></div>
+   <div class="die" id="die" aria-label="Last roll"></div>
+   <div class="pot" id="pot"></div>
+   <div class="acts"><button class="btn btn-primary" id="roll"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="12" height="12" x="2" y="10" rx="2" ry="2" /><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6" /><path d="M6 18h.01" /><path d="M10 14h.01" /><path d="M15 6h.01" /><path d="M18 9h.01" /></svg>Roll</button><button id="bank" class="btn btn-secondary"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z" /><path d="M16 10h.01" /><path d="M2 8v1a2 2 0 0 0 2 2h1" /></svg>Bank</button><button id="start" class="btn btn-primary hidden"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg>Start game</button></div>
+   <div class="err" id="perr" role="alert" style="margin-top:var(--s-3)"></div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:var(--s-4);min-width:0">
+   <div class="card"><div class="card-head"><span class="card-title"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /><path d="M4 22h16" /><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></svg>Scores</span><span class="chip" id="pcount"></span></div><div class="players" id="players"></div></div>
+   <div class="card"><div class="card-head"><span class="card-title"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 12h-5" /><path d="M15 8h-5" /><path d="M19 17V5a2 2 0 0 0-2-2H4" /><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /></svg>Game log</span></div><p class="faint" id="logempty" style="padding:var(--s-4) var(--s-5);font-size:var(--t-sm)">Moves show up here.</p><ul id="log" aria-label="Game log"></ul></div>
+  </div>
+ </section>
+ <section class="card card-pad rules section reveal reveal-3" style="margin-top:var(--s-5)"><details open class="rules"><summary><span class="row"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg>How to play (30 seconds)</span><svg class="icon chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+  <ol><li>2 to 8 players. Take turns in the order you joined.</li><li>On your turn, roll one die as many times as you like. Each roll adds to your turn pot.</li><li>Roll a <b>1</b> and your pot is lost and your turn ends.</li><li>Press <b>Bank</b> any time to add the pot to your score and end your turn.</li><li>The first player to bank their way to <b>50</b> wins.</li></ol>
+  <div class="callout"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg><p>Everyone's browser plays the same message log from a free public relay (ntfy.sh), so there is no account and no server of mine. Rolls are generated in the roller's browser, so it runs on trust, like dice at a table. Room codes are public to anyone who guesses them, so don't use your real name if you'd rather not. A room's history is kept by the relay for about 12 hours.</p></div></details></section>
 </main>
-<script>
+<footer class="footer"><div class="container wrap"><span>Camp Dice · a multiplayer game with no server of my own</span><a href="https://github.com/kemppelinvestments-del/camp-dice"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg> Source</a></div></footer>
+<script>const ICONS={"users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /><path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /><circle cx=\"9\" cy=\"7\" r=\"4\" />"};function I(n,c){return '<svg class="icon '+(c||'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||'')+'</svg>'}
+
 // Pure game rules. Every browser replays the same message log through this, so everyone sees the same game.
 const GOAL = 50, MAX = 8;
 function init() { return { players: [], started: false, turn: 0, pot: 0, last: null, winner: null, log: [] }; }
@@ -96,15 +209,24 @@ function take(d){if(d.event!=='message'||seen.has(d.id))return;seen.add(d.id);le
   log.sort((x,y)=>x.c-y.c||x.time-y.time||(x.id<y.id?-1:1));state=log.reduce((s,e)=>reduce(s,e.m),init());busy=false;render();}
 // A safety net: the live stream can miss a message posted just as it connects, so I re-read the room's history a couple of times.
 async function poll(){try{const r=await fetch(RELAY+NS+room+'/json?poll=1&since=all');if(!r.ok)return;const txt=await r.text();txt.split('\n').filter(Boolean).forEach(l=>{try{take(JSON.parse(l))}catch{}});}catch{}}
+const PIPS={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};let lastShown=null,lastLen=0;
+function dieHTML(v){if(!v)return '<span class="die-q">?</span>';return Array.from({length:9},(_,i)=>`<i class="${PIPS[v].includes(i+1)?'on':''}"></i>`).join('')}
+const ini=n=>(n||'?').trim().charAt(0).toUpperCase();
 function render(){const s=state,mine=s.players.find(p=>p.id===me.id),cur=s.players[s.turn],myTurn=s.started&&!s.winner&&cur&&cur.id===me.id;
   $('wait').textContent=s.started?(mine?'':'You are watching: this game already started. Make a new room to play.'):(mine?(s.players.length<2?'Waiting for a second player. Share the invite link.':(s.players[0].id===me.id?'Ready when you are. Press Start game.':'Waiting for '+s.players[0].name+' to start.')):'This game already started or is full. You can watch.');
+  $('wait').parentElement.classList.toggle('hidden',!$('wait').textContent);
   $('start').classList.toggle('hidden',s.started||!mine||s.players[0].id!==me.id);$('start').disabled=s.players.length<2;
   $('banner').textContent=s.winner?(s.players.find(p=>p.id===s.winner).name+' wins!'):(s.started?(myTurn?'Your turn':(cur.name+"'s turn")):'');
-  $('die').textContent=s.last||'–';$('pot').innerHTML=s.started&&!s.winner?`Turn pot: <b>${s.pot}</b>`:'';
+  $('board').classList.toggle('my-turn',!!myTurn);$('board').classList.toggle('won',!!s.winner);$('board').classList.toggle('pre',!s.started);
+  const d=$('die');d.setAttribute('aria-label','Last roll: '+(s.last||'none'));d.classList.toggle('bust',s.last===1);
+  if(s.log.length!==lastLen&&s.last&&s.last!==null){d.classList.remove('roll');void d.offsetWidth;d.classList.add('roll')}lastLen=s.log.length;d.innerHTML=dieHTML(s.last);
+  $('pot').innerHTML=s.started&&!s.winner?`<span class="pot-l">Turn pot</span><b>${s.pot}</b>`:(s.winner?'<span class="pot-l">Game over</span>':'<span class="pot-l">First to 50 wins</span>');
   $('roll').disabled=!myTurn||busy;$('bank').disabled=!myTurn||s.pot===0||busy;$('roll').classList.toggle('hidden',!s.started);$('bank').classList.toggle('hidden',!s.started);
-  $('players').innerHTML=s.players.map((p,i)=>`<div class="pl ${s.winner===p.id?'win':(s.started&&!s.winner&&i===s.turn?'turn':'')}"><b></b><span class="sc">${p.score}</span>${p.id===me.id?'<div class="me">You</div>':''}</div>`).join('');
-  [...$('players').children].forEach((el,i)=>el.querySelector('b').textContent=s.players[i].name);
-  $('log').innerHTML=s.log.slice().reverse().map(()=>'<li></li>').join('');[...$('log').children].forEach((li,i)=>li.textContent=s.log[s.log.length-1-i]);}
+  $('pcount').textContent=s.players.length+' / 8';
+  $('players').innerHTML=s.players.length?s.players.map((p,i)=>`<div class="pl ${s.winner===p.id?'win':(s.started&&!s.winner&&i===s.turn?'turn':'')}"><span class="av">${''}</span><div class="pl-main"><div class="pl-top"><b></b>${p.id===me.id?'<span class="me">You</span>':''}<span class="sc">${p.score}</span></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,p.score/GOAL*100)}%"></div></div></div></div>`).join(''):'<div class="empty" style="padding:var(--s-5)"><div class="empty-icon">'+I('users')+'</div><h3>No players yet</h3><p>Players appear here as they join.</p></div>';
+  [...$('players').querySelectorAll('.pl')].forEach((el,i)=>{el.querySelector('b').textContent=s.players[i].name;el.querySelector('.av').textContent=ini(s.players[i].name)});
+  $('log').innerHTML=s.log.slice().reverse().map(()=>'<li></li>').join('');[...$('log').children].forEach((li,i)=>li.textContent=s.log[s.log.length-1-i]);
+  $('logempty').classList.toggle('hidden',s.log.length>0);}
 function name(){const n=$('nm').value.trim();if(!n){$('lerr').textContent='Enter a name first.';return null}localStorage.cdname=n;return n}
 $('nm').value=localStorage.cdname||'';
 $('create').onclick=async()=>{const n=name();if(!n)return;room=code4();await send({t:'join',n,h:1});connect(room)};
@@ -112,6 +234,6 @@ $('join').onclick=async()=>{const n=name();if(!n)return;const c=$('rc').value.tr
 $('start').onclick=()=>send({t:'start'});
 $('roll').onclick=()=>{busy=true;render();send({t:'roll',v:1+Math.floor(Math.random()*6)})};
 $('bank').onclick=()=>{busy=true;render();send({t:'bank'})};
-$('copy').onclick=async()=>{const u=location.origin+location.pathname+'?room='+room;try{await navigator.clipboard.writeText(u);$('copy').textContent='Copied'}catch{prompt('Copy this link',u)}setTimeout(()=>$('copy').textContent='Copy invite link',1500)};
+$('copy').onclick=async()=>{const u=location.origin+location.pathname+'?room='+room;try{await navigator.clipboard.writeText(u);$('copy').querySelector('span').textContent='Copied'}catch{prompt('Copy this link',u)}setTimeout(()=>$('copy').querySelector('span').textContent='Copy invite link',1500)};
 const q=new URLSearchParams(location.search).get('room');if(q&&/^[A-Za-z]{4}$/.test(q))$('rc').value=q.toUpperCase();
 </script></body></html>
